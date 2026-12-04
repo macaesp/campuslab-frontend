@@ -22,7 +22,13 @@ import { OccupancyGridComponent } from '../../shared/occupancy-grid/occupancy-gr
 @Component({
   selector: 'cl-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterLink, StatusBadgeComponent, OccupancyGridComponent, BookingDetailDialogComponent],
+  imports: [
+    CommonModule,
+    RouterLink,
+    StatusBadgeComponent,
+    OccupancyGridComponent,
+    BookingDetailDialogComponent,
+  ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
 })
@@ -46,20 +52,40 @@ export class DashboardComponent implements OnInit {
 
   private loadDashboard(): void {
     this.bookingsSvc.list().subscribe({
-      next: (b) => { this.bookings = b; this.loading = false; this.cdr.markForCheck(); },
-      error: () => { this.loading = false; this.errorMessage = 'No se pudieron cargar las reservas.'; this.cdr.markForCheck(); },
+      next: (b) => {
+        this.bookings = b;
+        this.loading = false;
+        this.cdr.markForCheck();
+      },
+      error: () => {
+        this.loading = false;
+        this.errorMessage = 'No se pudieron cargar las reservas.';
+        this.cdr.markForCheck();
+      },
     });
 
     if (this.roleService.isAdmin()) {
       // GET /api/report/kpis?range=last24h
       this.reportSvc.getKpis('last24h').subscribe({
-        next: (k) => { this.kpis = k; this.cdr.markForCheck(); },
-        error: () => { this.kpis = null; this.cdr.markForCheck(); },
+        next: (k) => {
+          this.kpis = k;
+          this.cdr.markForCheck();
+        },
+        error: () => {
+          this.kpis = null;
+          this.cdr.markForCheck();
+        },
       });
       // GET /api/catalog/resources -> alimenta la grilla de ocupación y las alertas
       this.catalogSvc.list().subscribe({
-        next: (r) => { this.resources = r; this.cdr.markForCheck(); },
-        error: () => { this.resources = []; this.cdr.markForCheck(); },
+        next: (r) => {
+          this.resources = r;
+          this.cdr.markForCheck();
+        },
+        error: () => {
+          this.resources = [];
+          this.cdr.markForCheck();
+        },
       });
     }
   }

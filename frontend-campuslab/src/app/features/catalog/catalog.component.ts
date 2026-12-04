@@ -49,31 +49,49 @@ export class CatalogComponent implements OnInit {
     this.loading = true;
     // GET /api/catalog/resources
     this.catalogSvc.list(this.includeArchived).subscribe({
-      next: (r) => { this.resources = r; this.loading = false; this.cdr.markForCheck(); },
-      error: () => { this.loading = false; this.cdr.markForCheck(); },
+      next: (r) => {
+        this.resources = r;
+        this.loading = false;
+        this.cdr.markForCheck();
+      },
+      error: () => {
+        this.loading = false;
+        this.cdr.markForCheck();
+      },
     });
   }
 
   remove(resource: CatalogResource): void {
     this.catalogSvc.remove(resource.id).subscribe({
       next: () => {
-        this.resources = this.includeArchived ? this.resources.map(r => r.id === resource.id ? { ...r, archived: true, enabled: false } : r)
-          : this.resources.filter(r => r.id !== resource.id);
-        this.notice = 'Recurso eliminado del catálogo activo. Puedes restaurarlo con Mostrar archivados.';
+        this.resources = this.includeArchived
+          ? this.resources.map((r) =>
+              r.id === resource.id ? { ...r, archived: true, enabled: false } : r,
+            )
+          : this.resources.filter((r) => r.id !== resource.id);
+        this.notice =
+          'Recurso eliminado del catálogo activo. Puedes restaurarlo con Mostrar archivados.';
         this.cdr.markForCheck();
       },
-      error: () => { this.errorMessage = 'No se pudo quitar el recurso.'; this.cdr.markForCheck(); },
+      error: () => {
+        this.errorMessage = 'No se pudo quitar el recurso.';
+        this.cdr.markForCheck();
+      },
     });
   }
 
   restore(resource: CatalogResource): void {
     this.catalogSvc.restore(resource.id).subscribe({
-      next: saved => {
-        this.resources = this.resources.map(r => r.id === saved.id ? saved : r);
-        this.notice = 'Recurso restaurado y deshabilitado. Revisa sus unidades y habilítalo al editar.';
+      next: (saved) => {
+        this.resources = this.resources.map((r) => (r.id === saved.id ? saved : r));
+        this.notice =
+          'Recurso restaurado y deshabilitado. Revisa sus unidades y habilítalo al editar.';
         this.cdr.markForCheck();
       },
-      error: () => { this.errorMessage = 'No se pudo restaurar el recurso.'; this.cdr.markForCheck(); },
+      error: () => {
+        this.errorMessage = 'No se pudo restaurar el recurso.';
+        this.cdr.markForCheck();
+      },
     });
   }
 
@@ -93,7 +111,17 @@ export class CatalogComponent implements OnInit {
     this.errorMessage = '';
     this.form.controls.tipo.enable();
     this.editingId = null;
-    this.form.reset({ tipo: this.tab, nombre: '', sede: '', capacidad: 0, enabled: true, estado: 'DISPONIBLE', stock: 0, umbral: 0, unidad: '' });
+    this.form.reset({
+      tipo: this.tab,
+      nombre: '',
+      sede: '',
+      capacidad: 0,
+      enabled: true,
+      estado: 'DISPONIBLE',
+      stock: 0,
+      umbral: 0,
+      unidad: '',
+    });
     this.showForm = true;
   }
 
@@ -101,9 +129,14 @@ export class CatalogComponent implements OnInit {
     this.errorMessage = '';
     this.editingId = r.id;
     this.form.reset({
-      tipo: r.tipo, nombre: r.nombre, sede: r.sede,
-      capacidad: r.capacidad ?? 0, estado: r.estado ?? 'DISPONIBLE',
-      stock: r.stock ?? 0, umbral: r.umbral ?? 0, unidad: r.unidad ?? '',
+      tipo: r.tipo,
+      nombre: r.nombre,
+      sede: r.sede,
+      capacidad: r.capacidad ?? 0,
+      estado: r.estado ?? 'DISPONIBLE',
+      stock: r.stock ?? 0,
+      umbral: r.umbral ?? 0,
+      unidad: r.unidad ?? '',
       enabled: r.enabled !== false,
     });
     this.form.controls.tipo.disable();
@@ -114,7 +147,9 @@ export class CatalogComponent implements OnInit {
     if (this.form.invalid) return;
     const v = this.form.getRawValue();
     const payload: Partial<CatalogResource> = {
-      tipo: v.tipo!, nombre: v.nombre!, sede: v.sede!,
+      tipo: v.tipo!,
+      nombre: v.nombre!,
+      sede: v.sede!,
       enabled: v.enabled ?? true,
       capacidad: v.tipo === 'LABORATORIO' ? Number(v.capacidad) : undefined,
       estado: v.tipo === 'EQUIPO' ? (v.estado as CatalogResource['estado']) : undefined,
@@ -124,8 +159,8 @@ export class CatalogComponent implements OnInit {
     };
 
     const req$ = this.editingId
-      ? this.catalogSvc.update(this.editingId, payload)   // PUT /api/catalog/resources/{id}
-      : this.catalogSvc.create(payload);                  // POST /api/catalog/resources
+      ? this.catalogSvc.update(this.editingId, payload) // PUT /api/catalog/resources/{id}
+      : this.catalogSvc.create(payload); // POST /api/catalog/resources
 
     req$.subscribe({
       next: (saved) => {
@@ -134,8 +169,9 @@ export class CatalogComponent implements OnInit {
           : [saved, ...this.resources];
         this.showForm = false;
       },
-      error: error => {
-        this.errorMessage = error.error?.message || 'No se pudo guardar. Revisa nombre, sede y unidades.';
+      error: (error) => {
+        this.errorMessage =
+          error.error?.message || 'No se pudo guardar. Revisa nombre, sede y unidades.';
         this.cdr.markForCheck();
       },
     });

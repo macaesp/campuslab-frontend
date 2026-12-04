@@ -5,12 +5,7 @@
  * Regla clave: no se puede pasar a EN_USO sin haber pasado por APROBADA.
  */
 export type BookingStatus =
-  | 'SOLICITADA'
-  | 'APROBADA'
-  | 'EN_PREPARACION'
-  | 'EN_USO'
-  | 'DEVUELTA'
-  | 'CANCELADA';
+  'SOLICITADA' | 'APROBADA' | 'EN_PREPARACION' | 'EN_USO' | 'DEVUELTA' | 'CANCELADA';
 
 export interface Booking {
   quantity?: number;
@@ -27,9 +22,9 @@ export interface Booking {
   resourceNombre?: string;
   solicitanteId: string;
   solicitanteNombre: string;
-  fecha: string;       // ISO date
-  horaInicio: string;  // HH:mm
-  horaFin: string;     // HH:mm
+  fecha: string; // ISO date
+  horaInicio: string; // HH:mm
+  horaFin: string; // HH:mm
   status: BookingStatus;
   sede: string;
   createdAt: string;
@@ -75,7 +70,10 @@ export const STATUS_LABEL: Record<BookingStatus, string> = {
 /** Active requests first, oldest creation first in both groups. Reservation date is not priority. */
 export function sortBookings(bookings: Booking[]): Booking[] {
   const closed = (b: Booking) => Number(b.status === 'DEVUELTA' || b.status === 'CANCELADA');
-  return [...bookings].sort((a, b) => closed(a) - closed(b)
-    || (a.createdAt || '\uffff').localeCompare(b.createdAt || '\uffff')
-    || a.id.localeCompare(b.id, undefined, { numeric: true }));
+  return [...bookings].sort(
+    (a, b) =>
+      closed(a) - closed(b) ||
+      (a.createdAt || '\uffff').localeCompare(b.createdAt || '\uffff') ||
+      a.id.localeCompare(b.id, undefined, { numeric: true }),
+  );
 }

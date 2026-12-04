@@ -23,14 +23,19 @@ export class RoleService {
 
   constructor() {
     this.broadcast.inProgress$
-      .pipe(filter(status => status === InteractionStatus.None), takeUntilDestroyed())
+      .pipe(
+        filter((status) => status === InteractionStatus.None),
+        takeUntilDestroyed(),
+      )
       .subscribe(() => this.refreshAccount());
   }
 
   refreshAccount(preferred?: AccountInfo | null): void {
     const accounts = this.msal.instance.getAllAccounts();
-    const account = preferred ?? this.msal.instance.getActiveAccount()
-      ?? (accounts.length === 1 ? accounts[0] : null);
+    const account =
+      preferred ??
+      this.msal.instance.getActiveAccount() ??
+      (accounts.length === 1 ? accounts[0] : null);
     if (account) this.msal.instance.setActiveAccount(account);
     this.account.set(account);
     this.sessionReady.set(true);
@@ -94,10 +99,18 @@ export class RoleService {
     return allowed.some((r) => mine.includes(r));
   }
 
-  isAdmin(): boolean { return this.hasAnyRole(['Admin']); }
-  isOperador(): boolean { return this.hasAnyRole(['OperadorDominio']); }
-  isCliente(): boolean { return this.hasAnyRole(['ClienteDominio']); }
-  isAuditor(): boolean { return this.hasAnyRole(['Auditor']); }
+  isAdmin(): boolean {
+    return this.hasAnyRole(['Admin']);
+  }
+  isOperador(): boolean {
+    return this.hasAnyRole(['OperadorDominio']);
+  }
+  isCliente(): boolean {
+    return this.hasAnyRole(['ClienteDominio']);
+  }
+  isAuditor(): boolean {
+    return this.hasAnyRole(['Auditor']);
+  }
 
   displayName(): string {
     const account = this.currentAccount();

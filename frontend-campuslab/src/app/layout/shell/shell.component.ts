@@ -15,9 +15,24 @@ interface NavItem {
 }
 
 const NAV: NavItem[] = [
-  { path: '/dashboard', label: 'Dashboard', icon: '⌂', roles: ['Admin', 'OperadorDominio', 'ClienteDominio', 'Auditor'] },
-  { path: '/bookings', label: 'Reservas', icon: '▣', roles: ['Admin', 'OperadorDominio', 'ClienteDominio'] },
-  { path: '/catalog', label: 'Catálogo de recursos', icon: '⌬', roles: ['Admin', 'OperadorDominio'] },
+  {
+    path: '/dashboard',
+    label: 'Dashboard',
+    icon: '⌂',
+    roles: ['Admin', 'OperadorDominio', 'ClienteDominio', 'Auditor'],
+  },
+  {
+    path: '/bookings',
+    label: 'Reservas',
+    icon: '▣',
+    roles: ['Admin', 'OperadorDominio', 'ClienteDominio'],
+  },
+  {
+    path: '/catalog',
+    label: 'Catálogo de recursos',
+    icon: '⌬',
+    roles: ['Admin', 'OperadorDominio'],
+  },
   { path: '/reports', label: 'Reportería', icon: '▤', roles: ['Admin'] },
   { path: '/audit', label: 'Auditoría', icon: '◷', roles: ['Admin', 'Auditor'] },
 ];
@@ -26,7 +41,14 @@ const NAV: NavItem[] = [
 @Component({
   selector: 'cl-shell',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterOutlet, RouterLink, RouterLinkActive, BookingLookupDialogComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    BookingLookupDialogComponent,
+  ],
   templateUrl: './shell.component.html',
   styleUrl: './shell.component.scss',
 })

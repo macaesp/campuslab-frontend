@@ -29,8 +29,16 @@ export class AuditComponent implements OnInit {
   filtroTipo = '';
 
   actionLabel(action: AuditEvent['accion']): string {
-    return ({ SOLICITO: 'Solicitó', APROBO: 'Aprobó', PREPARO: 'Preparó', ENTREGO: 'Entregó',
-      RECIBIO: 'Recibió', CANCELO: 'Canceló', DEVOLVIO: 'Devolvió', ELIMINO: 'Eliminó' })[action];
+    return {
+      SOLICITO: 'Solicitó',
+      APROBO: 'Aprobó',
+      PREPARO: 'Preparó',
+      ENTREGO: 'Entregó',
+      RECIBIO: 'Recibió',
+      CANCELO: 'Canceló',
+      DEVOLVIO: 'Devolvió',
+      ELIMINO: 'Eliminó',
+    }[action];
   }
 
   ngOnInit(): void {
@@ -43,12 +51,15 @@ export class AuditComponent implements OnInit {
     this.error = '';
     this.loading = true;
     this.auditSvc
-      .list({
-        usuario: this.filtroUsuario || undefined,
-        desde: this.filtroDesde || undefined,
-        hasta: this.filtroHasta || undefined,
-        tipoEvento: this.filtroTipo || undefined,
-      }, page)
+      .list(
+        {
+          usuario: this.filtroUsuario || undefined,
+          desde: this.filtroDesde || undefined,
+          hasta: this.filtroHasta || undefined,
+          tipoEvento: this.filtroTipo || undefined,
+        },
+        page,
+      )
       .subscribe({
         next: (result) => {
           this.events = result.events;
@@ -57,7 +68,12 @@ export class AuditComponent implements OnInit {
           this.loading = false;
           this.cdr.markForCheck();
         },
-        error: () => { this.events = []; this.error = 'No se pudo cargar el historial. Intenta nuevamente.'; this.loading = false; this.cdr.markForCheck(); },
+        error: () => {
+          this.events = [];
+          this.error = 'No se pudo cargar el historial. Intenta nuevamente.';
+          this.loading = false;
+          this.cdr.markForCheck();
+        },
       });
   }
 }

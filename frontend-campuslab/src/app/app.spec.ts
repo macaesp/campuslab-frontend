@@ -11,11 +11,16 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes), provideHttpClient(),
-        { provide: MsalService, useValue: {
-          handleRedirectObservable: () => of(null),
-          instance: { getAllAccounts: () => [], getActiveAccount: () => null },
-        } },
+      providers: [
+        provideRouter(routes),
+        provideHttpClient(),
+        {
+          provide: MsalService,
+          useValue: {
+            handleRedirectObservable: () => of(null),
+            instance: { getAllAccounts: () => [], getActiveAccount: () => null },
+          },
+        },
         { provide: MsalBroadcastService, useValue: { inProgress$: of(InteractionStatus.None) } },
       ],
     }).compileComponents();
@@ -33,7 +38,9 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('Tu reserva');
-    expect(compiled.querySelector('.search-card button')?.textContent).toContain('Consultar reserva por código');
+    expect(compiled.querySelector('.search-card button')?.textContent).toContain(
+      'Consultar reserva por código',
+    );
     expect(compiled.querySelector('dialog')).toBeTruthy();
     const dialog = compiled.querySelector('dialog') as HTMLDialogElement;
     dialog.showModal = () => dialog.setAttribute('open', '');

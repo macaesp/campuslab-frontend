@@ -1,4 +1,4 @@
-<h1 class="heading" style="font-size:22px; margin-bottom:20px;">Reservas</h1>
+<h1 class="heading" style="font-size: 22px; margin-bottom: 20px">Reservas</h1>
 
 <div class="panel">
   <div class="panel-head-row">
@@ -17,13 +17,17 @@
   <table class="table responsive-table" *ngIf="!loading; else loadingTpl">
     <thead>
       <tr>
-        <th>Código</th><th>Laboratorio</th><th>Recurso</th><th>Solicitante</th>
-        <th>Cantidad</th><th>Fecha</th><th>Horario</th><th>Estado</th><th>Acciones</th>
+        <th>Código</th><th>Laboratorio</th><th>Recurso</th><th>Solicitante</th> <th>Cantidad</th
+        ><th>Fecha</th><th>Horario</th><th>Estado</th><th>Acciones</th>
       </tr>
     </thead>
     <tbody>
       <tr *ngFor="let b of bookings">
-        <td data-label="Código" class="mono"><button class="link-btn" (click)="details.show(b)" [title]="b.trackingCode || ''">{{ b.trackingCode ? (b.trackingCode | slice:0:8) + '…' : 'Ver reserva' }}</button></td>
+        <td data-label="Código" class="mono"
+          ><button class="link-btn" (click)="details.show(b)" [title]="b.trackingCode || ''">{{
+            b.trackingCode ? (b.trackingCode | slice: 0 : 8) + '…' : 'Ver reserva'
+          }}</button></td
+        >
         <td data-label="Laboratorio">{{ b.labNombre }}</td>
         <td data-label="Recurso" class="mono">{{ b.resourceNombre || '—' }}</td>
         <td data-label="Solicitante">{{ b.solicitanteNombre }}</td>
@@ -39,14 +43,18 @@
             [class.danger]="next === 'CANCELADA'"
             (click)="changeStatus(b, next)"
           >
-            {{ next === 'CANCELADA' ? 'Cancelar' : ('Marcar ' + next.toLowerCase().replace('_',' ')) }}
+            {{
+              next === 'CANCELADA' ? 'Cancelar' : 'Marcar ' + next.toLowerCase().replace('_', ' ')
+            }}
           </button>
         </td>
       </tr>
     </tbody>
   </table>
   <ng-template #loadingTpl><p class="text-muted">Cargando</p></ng-template>
-  <p *ngIf="!loading && !errorMessage && bookings.length === 0" class="text-muted">No hay reservas con ese filtro.</p>
+  <p *ngIf="!loading && !errorMessage && bookings.length === 0" class="text-muted"
+    >No hay reservas con ese filtro.</p
+  >
 </div>
 <cl-booking-detail-dialog #details />
 
@@ -59,25 +67,51 @@
       <label class="field-label" for="booking-date">Fecha</label>
       <input id="booking-date" class="field-input" type="date" formControlName="fecha" />
       <div class="field-row">
-        <div><label class="field-label" for="booking-start">Hora inicio</label><input id="booking-start" class="field-input" type="time" formControlName="horaInicio" /></div>
-        <div><label class="field-label" for="booking-end">Hora fin</label><input id="booking-end" class="field-input" type="time" formControlName="horaFin" /></div>
+        <div
+          ><label class="field-label" for="booking-start">Hora inicio</label
+          ><input id="booking-start" class="field-input" type="time" formControlName="horaInicio"
+        /></div>
+        <div
+          ><label class="field-label" for="booking-end">Hora fin</label
+          ><input id="booking-end" class="field-input" type="time" formControlName="horaFin"
+        /></div>
       </div>
-      <p class="availability-note" aria-live="polite">{{ availabilityLoading ? 'Consultando disponibilidad…' : availabilityMessage }}</p>
+      <p class="availability-note" aria-live="polite">{{
+        availabilityLoading ? 'Consultando disponibilidad…' : availabilityMessage
+      }}</p>
       <label class="field-label" for="booking-lab">Laboratorio / sala</label>
       <select id="booking-lab" class="field-input" formControlName="labId">
         <option value="" disabled>Selecciona una sala…</option>
-        <option *ngFor="let lab of labs" [value]="lab.id" [disabled]="!available(lab.id)">{{ lab.nombre }} — {{ availabilityLabel(lab.id) }}</option>
+        <option *ngFor="let lab of labs" [value]="lab.id" [disabled]="!available(lab.id)"
+          >{{ lab.nombre }} — {{ availabilityLabel(lab.id) }}</option
+        >
       </select>
       <label class="field-label" for="booking-resource">Equipo o insumo (opcional)</label>
-      <select id="booking-resource" class="field-input" formControlName="resourceId" (change)="resourceSelectionChanged()">
+      <select
+        id="booking-resource"
+        class="field-input"
+        formControlName="resourceId"
+        (change)="resourceSelectionChanged()"
+      >
         <option value="">Sin recurso asociado</option>
-        <option *ngFor="let eq of equipos" [value]="eq.id" [disabled]="!available(eq.id)">{{ eq.nombre }} — {{ availabilityLabel(eq.id) }}</option>
+        <option *ngFor="let eq of equipos" [value]="eq.id" [disabled]="!available(eq.id)"
+          >{{ eq.nombre }} — {{ availabilityLabel(eq.id) }}</option
+        >
       </select>
       <ng-container *ngIf="form.value.resourceId">
         <label class="field-label" for="booking-quantity">Cantidad de unidades</label>
-        <input id="booking-quantity" class="field-input" type="number" min="1" step="1" formControlName="quantity" />
+        <input
+          id="booking-quantity"
+          class="field-input"
+          type="number"
+          min="1"
+          step="1"
+          formControlName="quantity"
+        />
       </ng-container>
-      <p class="text-muted">Las salas se reservan completas. La solicitud se vuelve a validar al aprobarse.</p>
+      <p class="text-muted"
+        >Las salas se reservan completas. La solicitud se vuelve a validar al aprobarse.</p
+      >
       <div class="modal-actions">
         <button type="button" class="link-btn" (click)="showForm = false">Cancelar</button>
         <button type="submit" class="btn-primary" [disabled]="!canSubmit">Solicitar reserva</button>

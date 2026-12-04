@@ -3,7 +3,8 @@ export interface AuditEvent {
   timestamp: string;
   actorNombre: string;
   actorRol: string;
-  accion: 'SOLICITO' | 'APROBO' | 'PREPARO' | 'ENTREGO' | 'RECIBIO' | 'CANCELO' | 'DEVOLVIO' | 'ELIMINO';
+  accion:
+    'SOLICITO' | 'APROBO' | 'PREPARO' | 'ENTREGO' | 'RECIBIO' | 'CANCELO' | 'DEVOLVIO' | 'ELIMINO';
   objeto: string;
   sede: string;
   motivo?: string;

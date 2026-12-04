@@ -29,10 +29,26 @@ export class ReportsComponent implements OnInit {
   load(): void {
     this.loading = true;
     this.error = '';
-    forkJoin({ kpis: this.reportSvc.getKpis('last24h'), top: this.reportSvc.getTopResources('last7d'),
-      hourly: this.reportSvc.getBookingsByHour('last24h') }).subscribe({
-      next: result => { this.kpis = result.kpis; this.topResources = result.top; this.hourly = result.hourly; this.loading = false; this.cdr.markForCheck(); },
-      error: () => { this.kpis = null; this.topResources = []; this.hourly = []; this.error = 'No se pudieron cargar los reportes.'; this.loading = false; this.cdr.markForCheck(); },
+    forkJoin({
+      kpis: this.reportSvc.getKpis('last24h'),
+      top: this.reportSvc.getTopResources('last7d'),
+      hourly: this.reportSvc.getBookingsByHour('last24h'),
+    }).subscribe({
+      next: (result) => {
+        this.kpis = result.kpis;
+        this.topResources = result.top;
+        this.hourly = result.hourly;
+        this.loading = false;
+        this.cdr.markForCheck();
+      },
+      error: () => {
+        this.kpis = null;
+        this.topResources = [];
+        this.hourly = [];
+        this.error = 'No se pudieron cargar los reportes.';
+        this.loading = false;
+        this.cdr.markForCheck();
+      },
     });
   }
 
@@ -40,5 +56,7 @@ export class ReportsComponent implements OnInit {
     return Math.max(1, ...this.topResources.map((r) => r.usos));
   }
 
-  get maxReservasHora(): number { return Math.max(1, ...this.hourly.map(item => item.reservas)); }
+  get maxReservasHora(): number {
+    return Math.max(1, ...this.hourly.map((item) => item.reservas));
+  }
 }

@@ -1,5 +1,6 @@
 export type ResourceType = 'LABORATORIO' | 'EQUIPO' | 'INSUMO';
-export type EquipmentStatus = 'DISPONIBLE' | 'SIN_STOCK' | 'EN_USO' | 'MANTENIMIENTO' | 'NO_DEVUELTO';
+export type EquipmentStatus =
+  'DISPONIBLE' | 'SIN_STOCK' | 'EN_USO' | 'MANTENIMIENTO' | 'NO_DEVUELTO';
 
 export interface CatalogResource {
   enabled?: boolean;
@@ -9,9 +10,9 @@ export interface CatalogResource {
   nombre: string;
   sede: string;
   labId?: string;
-  capacidad?: number;       // laboratorios
+  capacidad?: number; // laboratorios
   estado?: EquipmentStatus; // equipos
-  stock?: number;           // insumos
-  umbral?: number;          // insumos: stock mínimo antes de alertar
-  unidad?: string;          // insumos
+  stock?: number; // insumos
+  umbral?: number; // insumos: stock mínimo antes de alertar
+  unidad?: string; // insumos
 }

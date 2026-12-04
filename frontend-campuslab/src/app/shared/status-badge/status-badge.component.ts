@@ -20,13 +20,25 @@ const STATUS_COLOR: Record<BookingStatus, { bg: string; fg: string }> = {
       {{ label }}
     </span>
   `,
-  styles: [`
-    .badge { display:inline-block; padding:3px 9px; border-radius:20px; font-size:11.5px; font-weight:500; }
-  `],
+  styles: [
+    `
+      .badge {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 20px;
+        font-size: 11.5px;
+        font-weight: 500;
+      }
+    `,
+  ],
 })
 export class StatusBadgeComponent {
   @Input({ required: true }) status!: BookingStatus;
 
-  get label(): string { return STATUS_LABEL[this.status]; }
-  get color() { return STATUS_COLOR[this.status]; }
+  get label(): string {
+    return STATUS_LABEL[this.status];
+  }
+  get color() {
+    return STATUS_COLOR[this.status];
+  }
 }
