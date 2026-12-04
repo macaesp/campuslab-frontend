@@ -29,7 +29,7 @@
             "server": "src/main.server.ts",
             "outputMode": "server",
             "security": {
-              "allowedHosts": ["localhost", "127.0.0.1"]
+              "allowedHosts": []
             },
             "ssr": {
               "entry": "src/server.ts"
@@ -53,20 +53,18 @@
             },
             "cloud": {
               "outputMode": "static",
-              "optimization": {
-                "fonts": false
-              },
-              "fileReplacements": [
-                {
-                  "replace": "src/app/app.routes.server.ts",
-                  "with": "src/app/app.routes.cloud.ts"
-                }
-              ]
+              "optimization": { "fonts": false }
             },
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.development.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -74,15 +72,15 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "port": 4200,
-            "allowedHosts": ["localhost", "127.0.0.1"]
+            "port": 4200
           },
           "configurations": {
             "production": {
               "buildTarget": "frontend-campuslab:build:production"
             },
             "development": {
-              "buildTarget": "frontend-campuslab:build:development"
+              "buildTarget": "frontend-campuslab:build:development",
+              "proxyConfig": "proxy.conf.cjs"
             }
           },
           "defaultConfiguration": "development"

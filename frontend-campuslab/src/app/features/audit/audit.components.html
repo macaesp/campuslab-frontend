@@ -8,7 +8,12 @@
 
   <!-- Barra de Filtros y Búsqueda -->
   <div class="filter-card">
-    <input type="text" placeholder="Buscar por ID de reserva o usuario..." [(ngModel)]="searchTerm" class="search-input" />
+    <input
+      type="text"
+      placeholder="Buscar por ID de reserva o usuario..."
+      [(ngModel)]="searchTerm"
+      class="search-input"
+    />
 
     <select [(ngModel)]="selectedFilter" class="filter-select">
       <option value="TODOS">Todos los eventos</option>
@@ -28,12 +33,14 @@
           <span class="booking-tag">{{ evt.bookingId }}</span>
           <span class="timestamp">{{ evt.timestamp }}</span>
         </div>
-        
+
         <h4 class="action-title">{{ evt.action }}</h4>
         <p class="details">{{ evt.details }}</p>
-        
+
         <div class="timeline-footer">
-          <span>👤 <strong>{{ evt.actor }}</strong> ({{ evt.role }})</span>
+          <span
+            >👤 <strong>{{ evt.actor }}</strong> ({{ evt.role }})</span
+          >
           <span class="ip-address">IP: {{ evt.ipAddress }}</span>
         </div>
       </div>

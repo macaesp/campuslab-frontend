@@ -26,23 +26,23 @@ Frontend de **CampusLab**, una plataforma para gestionar la reserva de laborator
 
 ## Roles
 
-| Rol | Permisos principales |
-| --- | --- |
-| Admin | Acceso a todas las vistas; administra catálogo y revisa reportes. |
-| Operador del dominio | Gestiona reservas y catálogo. |
-| Cliente del dominio | Solicita y consulta sus reservas. |
-| Auditor | Consulta la vista de auditoría. |
+| Rol                  | Permisos principales                                              |
+| -------------------- | ----------------------------------------------------------------- |
+| Admin                | Acceso a todas las vistas; administra catálogo y revisa reportes. |
+| Operador del dominio | Gestiona reservas y catálogo.                                     |
+| Cliente del dominio  | Solicita y consulta sus reservas.                                 |
+| Auditor              | Consulta la vista de auditoría.                                   |
 
 ## Rutas principales
 
-| Pantalla | Ruta |
-| --- | --- |
-| Login | `/login` |
-| Dashboard | `/dashboard` |
-| Reservas | `/bookings` |
-| Catálogo de recursos | `/catalog` |
-| Reportería | `/reports` |
-| Auditoría | `/audit` |
+| Pantalla             | Ruta         |
+| -------------------- | ------------ |
+| Login                | `/login`     |
+| Dashboard            | `/dashboard` |
+| Reservas             | `/bookings`  |
+| Catálogo de recursos | `/catalog`   |
+| Reportería           | `/reports`   |
+| Auditoría            | `/audit`     |
 
 > Mientras el backend está en desarrollo, las pantallas muestran datos de ejemplo. Las operaciones que requieren guardar información estarán disponibles cuando se conecte la API.
 
