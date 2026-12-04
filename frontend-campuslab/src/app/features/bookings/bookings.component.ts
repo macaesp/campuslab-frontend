@@ -73,6 +73,10 @@ export class BookingsComponent implements OnInit {
       debounceTime(250), takeUntilDestroyed(this.destroyRef)).subscribe(() => this.refreshAvailability());
     // GET /api/catalog/resources -> puebla los selects de laboratorio/equipo del formulario
     this.catalogSvc.list().subscribe({
+      error: () => {
+        this.errorMessage = 'No se pudieron cargar los recursos del catálogo.';
+        this.cdr.markForCheck();
+      },
       next: (r) => {
         this.labs = r.filter((x) => x.tipo === 'LABORATORIO');
         this.equipos = r.filter((x) => x.tipo === 'EQUIPO' || x.tipo === 'INSUMO');
@@ -180,7 +184,12 @@ export class BookingsComponent implements OnInit {
         this.refresh(true);
         this.cdr.markForCheck();
       },
-      error: error => { this.errorMessage = error.error?.message || 'No se pudo confirmar el cambio de estado. Recarga las reservas para comprobar su estado actual.'; this.cdr.markForCheck(); },
+      error: error => {
+        this.errorMessage = error.error?.message || (error.status === 409
+          ? 'No hay stock disponible o el cambio de estado no está permitido.'
+          : 'No se pudo confirmar el cambio de estado. Recarga las reservas para comprobar su estado actual.');
+        this.cdr.markForCheck();
+      },
     });
   }
 

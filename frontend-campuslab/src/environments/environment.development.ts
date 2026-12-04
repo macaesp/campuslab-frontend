@@ -1,3 +1,6 @@
+// Despliegue: ver CONEXIONES-EC2-VERCEL.md en la raíz del repositorio.
+// Vercel: cambia apiUrl al HTTPS público del BFF y azure.redirectUri al dominio del frontend.
+// No incluir secretos: este archivo se incorpora al navegador al compilar.
 export const environment = {
   production: false,
   allowRolePreview: false,
